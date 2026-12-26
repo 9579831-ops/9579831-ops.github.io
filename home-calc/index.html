@@ -38,7 +38,7 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
 <div id="ask" class="w" hidden><div class="hm" id="hm" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40" aria-hidden="true"><rect width="512" height="512" fill="#1b1a18"/><g transform="translate(256 256) scale(1) translate(-256 -262)"><path d="M256 92 78 240q-8 8 4 10h44v158q0 16 16 16h228q16 0 16-16V250h44q12-2 4-10z" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/><path d="M204 250a52 52 0 1 1 79 45c-19 12-27 21-27 35" fill="none" stroke="#0b8f63" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="389" r="22" fill="#0b8f63"/></g></svg><b>집 살까 말까</b><button data-in="install">앱으로 설치하기</button></div><div class="pg" id="pg"></div><div id="q"><h1 id="qt"></h1><p id="qs"></p>
 <div id="qj" hidden><div class="jt"><button data-j="0">월세로 살아요</button><button data-j="1">전세로 살아요</button></div><p class="bigt" id="qjt"></p></div>
 <div id="qk" hidden><div class="jt"><button data-rk="pct">%로 답하기</button><button data-rk="won">금액으로 답하기</button></div></div><div class="op" id="qo" hidden></div><div id="qn"><div class="num"><button id="qm" aria-label="줄이기">−</button><input id="qi" type="number" inputmode="decimal" enterkeyhint="next" step="any" aria-labelledby="qt"><b id="qu"></b><button id="qp" aria-label="늘리기">+</button></div><p id="rd" aria-live="polite"></p><div class="ch qc" id="qc"></div><button class="lk" id="dk" style="display:block;margin:14px auto 0"></button><div id="qr" hidden><p class="ask q">어디에 있는 집인가요?</p><div class="ch qc"><button data-rg="seoul">서울</button><button data-rg="cap">경기·인천</button><button data-rg="loc">지방</button></div></div></div></div>
-<div class="safe" id="sf" hidden><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/></svg><span><b>내 정보는 안전해요</b>넣은 숫자는 어디로도 보내지 않아서 다른 사람은 볼 수 없어요. 앱을 닫으면 사라져요.</span></p><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/></svg><span><b>지금 보이는 숫자는 예시예요</b>누구의 정보도 아니에요. 내 숫자로 바꿔보세요.</span></p></div>
+<div class="safe" id="sf" hidden><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/></svg><span><b>내 정보는 안전해요</b>넣은 숫자는 어디로도 보내지 않아서 다른 사람은 볼 수 없어요. 앱을 닫으면 사라져요. 하루에 몇 명이 썼는지만 이름 없이 세고 있어요.</span></p><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/></svg><span><b>지금 보이는 숫자는 예시예요</b>누구의 정보도 아니에요. 내 숫자로 바꿔보세요.</span></p></div>
 <div class="go"><button id="bk">이전</button><button class="n" id="nx"></button></div><button class="lk" id="ex">예시로 먼저 볼래요</button></div>
 
 <style>
@@ -610,9 +610,19 @@ const SK='home-calc-now';
 try{const o=JSON.parse(sessionStorage.getItem(SK)||'null');if(o){for(const k in D)if(typeof o.S[k]===typeof D[k])S[k]=o.S[k];Object.assign(st,o.st);vis=!!o.vis;step=o.step<0?-1:Math.min(o.step,Qs().length-1);ans=!!o.ans}}catch(e){}
 onShow=()=>{try{sessionStorage.setItem(SK,JSON.stringify({S,st,vis,step,ans}))}catch(e){}};
 // 화면이 바뀔 때마다 뒤로 가기 자리를 하나씩 남겨서, 뒤로 가기를 눌러도 앱이 꺼지지 않고 앞 화면으로 감
+// 이용자 수: 한 기기가 하루에 한 번씩, 앱을 연 것(open)과 질문에 답하고 결과까지 본 것(done)만 알림.
+// 넣은 숫자도 기기 번호도 보내지 않아서, 서버에는 날짜별 사람 수만 남음
+const CT='https://hukvqebnwgmrrvgbbnkl.supabase.co/rest/v1/rpc/app_hit',CK='sb_publishable_mYU4Wi3Ut8YFvGPEywEUwQ__XFQHrwH',going={};let fin=false;
+const kday=()=>new Date(Date.now()+324e5).toISOString().slice(0,10); // 한국 날짜
+async function hit(k){
+ if(location.hostname!=='9579831-ops.github.io'||document.hidden||document.prerendering||going[k]||/bot|crawl|spider/i.test(navigator.userAgent))return;
+ const n='home-calc-'+k;let last;try{last=localStorage.getItem(n);if(last===kday())return;localStorage.setItem(n,last||'')}catch(e){return}
+ going[k]=1;try{const r=await fetch(CT,{method:'POST',headers:{'Content-Type':'application/json',apikey:CK},body:JSON.stringify({p_app:'home-calc',p_kind:k,p_first:!last})});if(r.ok&&await r.json()==='ok')localStorage.setItem(n,kday())}catch(e){}
+ going[k]=0}
+document.addEventListener('visibilitychange',()=>hit('open'));document.addEventListener('prerenderingchange',()=>hit('open'));
 let pop=false;const TC=document.querySelector('meta[name=theme-color]');
 const tint=()=>{TC.content=getComputedStyle(step<0&&ans?$('atop'):document.body).backgroundColor};
-onView=()=>{tint();if(!pop)history[was?'pushState':'replaceState']({t:S.tab,s:step,a:ans},'')};
+onView=()=>{tint();hit('open');if(step<0&&ans&&wasN>0)fin=true;if(fin)hit('done');if(!pop)history[was?'pushState':'replaceState']({t:S.tab,s:step,a:ans},'')};
 addEventListener('popstate',e=>{const h=e.state;if(!h||h.s===undefined)return;document.activeElement?.blur();S.tab=h.t;step=h.s<0?-1:Math.min(h.s,Qs().length-1);ans=!!h.a;st[S.tab]=step;pop=true;show();pop=false;scrollTo(0,0)});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tint);
 
