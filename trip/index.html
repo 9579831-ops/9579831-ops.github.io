@@ -380,6 +380,7 @@ function brief(P,raw){const top=(id,skip)=>{const q=Q.find(x=>x.id===id),c=q.o.f
 
 /* ---------- 입력 ---------- */
 addEventListener('pointerup',()=>{dir=0});addEventListener('pointercancel',()=>{dir=0});addEventListener('blur',()=>{dir=0});
+for(const e of [scene,app])e.addEventListener('scroll',()=>{e.scrollLeft=0;e.scrollTop=0});
 scene.onclick=e=>{if(st.p!==1||busy)return;const m=new DOMMatrix(getComputedStyle(world).transform).m41;want=-1;goal=Math.max(40,Math.min(END,e.clientX-scene.getBoundingClientRect().left-m));move()};
 addEventListener('keydown',e=>{if(st.p!==1||/INPUT|TEXTAREA/.test(e.target.tagName))return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();if(dir!==d){goal=null;want=-1;dir=d;move()}}});
 addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))dir=0});
