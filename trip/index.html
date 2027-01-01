@@ -239,7 +239,7 @@ canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index
 </div>
 <div class="panel" id="panel" aria-live="polite"><h1>베트남 여행 취향 게임</h1><p>해변을 준비하고 있어요.</p></div>
 </div>
-<script src="g3.js?v=0101194357"></script>
+<script src="g3.js?v=0101195140"></script>
 <script>
 {
 /* n: 묻는 사람. 아바타 소품은 LOOK에서 고른 답으로 정함 */
@@ -368,7 +368,7 @@ const sumOf=r=>Object.values(r||{}).reduce((a,x)=>a+x[0],0),runs=()=>st.r||(st.r
 const lookSig=()=>JSON.stringify([st.av,lookOf(st.a)]);
 function build(){$('bar').innerHTML=CH.map(c=>'<span style="flex:'+(c[2]-c[1])+'"><i></i></span>').join('');
  D3=!!window.G3?.init(scene,{npcs:Q.map(q=>q.n),calm:calm(),chap:n=>{const c=CH.findIndex(x=>x[1]===n);return c<0?null:[c+1+'장',CH[c][0]]},labels:a=>{const c=$('crowd');if(c)a.forEach(([x,y],i)=>{const e=c.children[i];if(e)e.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)'})},snd:()=>tune([420,640])});
- app.classList.toggle('g3',D3);marks();sound(false);$('snd').onclick=e=>{e.stopPropagation();sound(!snd)};hands()}
+ app.classList.toggle('g3',D3);marks();sound(false);$('snd').onclick=e=>{e.stopPropagation();sound(!snd);try{localStorage.setItem('trip-snd',snd?'1':'0')}catch(x){}};hands()}
 function marks(){$('cnt').textContent=count()+' / '+N;CH.forEach((c,k)=>$('bar').children[k].firstChild.style.width=Q.slice(c[1],c[2]).filter(has).length/(c[2]-c[1])*100+'%');shellBox()}
 let worn='';
 function dress(pop){worn=lookSig();if(D3)G3.me(st.av,lookOf(st.a),pop);else world.innerHTML=me()+(st.w>=0&&st.p===1?npc(Q[st.w].n):'')}
@@ -388,9 +388,9 @@ function race(n,all){clearTimeout(auto);open=-1;if(!D3||calm()){all?finish():ask
  const bump=()=>{const b=$('shn');b.querySelector('span').textContent=num(score());b.animate?.([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],160)};
  panel.innerHTML='<div><div class="pad run"><button class="d" id="L" aria-label="왼쪽 길로">◀</button><button class="go" id="J">점프</button><button class="d" id="R" aria-label="오른쪽 길로">▶</button></div><p class="say hintrun">화면을 옆으로 밀거나 톡 눌러도 돼요.</p><button class="txt" id="sk">'+(all?'그만하기':'달리기 건너뛰고 질문 보기')+'</button></div>';
  [['L','l'],['R','r'],['J','j']].forEach(([i,k])=>{const b=$(i);b.onpointerdown=e=>{e.preventDefault();G3.input(k)};b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{e.detail===0&&G3.input(k)}});
- app.classList.remove('full','res');app.classList.add('racing');$('crowd')?.remove();$('hud').hidden=$('chap').hidden=$('shn').hidden=false;if(all)$('hud').hidden=true;shellBox();panel.scrollTop=0;if(lookSig()!==worn)dress();
+ app.classList.remove('full','res');app.classList.add('racing');rhythm(1);$('crowd')?.remove();$('hud').hidden=$('chap').hidden=$('shn').hidden=false;if(all)$('hud').hidden=true;shellBox();panel.scrollTop=0;if(lookSig()!==worn)dress();
  const c=Math.max(0,chOf(n));$('chap').textContent=c+1+'장 '+CH[c][0];
- const over=()=>{racing=null;app.classList.remove('racing')};
+ const over=()=>{racing=null;app.classList.remove('racing');rhythm(0)};
  $('sk').onclick=()=>{over();all?finish():ask(n)};
  if(!st.tut){st.tut=1;save();toast('◀ ▶로 길을 바꾸고, 점프로 뛰어넘어요!')}
  G3.run(n,{legs:all?N:1,combo:r.c,
@@ -457,14 +457,20 @@ function boom(n,x,y){if(calm()||!document.body.animate)return;const f=document.c
 function cheer(i){if(D3)G3.cheer();return;const m=$('me');m.classList.add('happy');clearTimeout(ht);ht=setTimeout(()=>m.classList.remove('happy'),1500);if(calm())return;
  const J=h=>[{transform:'translateY(0)'},{transform:'translateY(-'+h+'px)',easing:'ease-in'},{transform:'translateY(0)'},{transform:'translateY(-'+h*.45+'px)',easing:'ease-in'},{transform:'translateY(0)'}];
  m.querySelector('svg')?.animate(J(26),{duration:760,easing:'ease-out'});world.querySelectorAll('.npc')[i]?.querySelector('svg')?.animate(J(12),{duration:760,delay:120,easing:'ease-out'})}
-/* 소리는 꺼진 채로 시작. 버튼을 눌러야 켜짐 */
-let ac=null,snd=false,waves=null;
+let ac=null,snd=false,waves=null,beat=null,bgmOn=false;
+async function bgm(){if(bgmOn)return;bgmOn=true;try{const get=async f=>{const r=await fetch(f+'?v='+VER);if(!r.ok)throw Error(f);const b=await r.arrayBuffer();return new Promise((y,n)=>ac.decodeAudioData(b,y,n))},[a,d]=await Promise.all([get('bgm.mp3'),get('beat.mp3')]);
+  const t=ac.currentTime+.1,play=(buf,v)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.loop=true;s.loopStart=.5;s.loopEnd=.5+BGML;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+1.5);s.connect(g).connect(ac.destination);s.start(t,.5);return g};
+  play(a,.5);beat=play(d,racing?.8:0)}catch(e){bgmOn=false}}
+const rhythm=on=>{if(beat)beat.gain.setTargetAtTime(on?.8:0,ac.currentTime,.25)};
+/* 폰은 화면을 눌러야 소리를 낼 수 있어서 첫 누름에 켬 */
+const wake=e=>{removeEventListener('click',wake,true);let off=false;try{off=localStorage.getItem('trip-snd')==='0'}catch(x){}if(!off&&!snd&&!e.target.closest?.('#snd'))sound(true)};addEventListener('click',wake,true);
+const BGML=36.22640625;
 const ICON=on=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>'+(on?'<path d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/>':'<path d="M17 9.500l5 5M22 9.500l-5 5"/>')+'</svg>';
 function tune(a){if(!snd||!ac)return;a.forEach((f,i)=>{const t=ac.currentTime+i*.11,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.34)})}
 function sound(on){snd=on;const b=$('snd');b.innerHTML=ICON(on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'소리 끄기':'소리 켜기');
  if(!on){ac?.suspend();return}try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();const L=ac.sampleRate*4,u=ac.createBuffer(1,L,ac.sampleRate),d=u.getChannelData(0);for(let i=0;i<L;i++)d[i]=Math.random()*2-1;
-  waves=ac.createBufferSource();waves.buffer=u;waves.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();f.type='lowpass';f.frequency.value=520;g.gain.value=.06;l.frequency.value=.13;lg.gain.value=.045;l.connect(lg).connect(g.gain);waves.connect(f).connect(g).connect(ac.destination);waves.start();l.start()}
-  ac.resume();tune([659,988])}catch(e){snd=false;b.innerHTML=ICON(false)}}
+  waves=ac.createBufferSource();waves.buffer=u;waves.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();f.type='lowpass';f.frequency.value=520;g.gain.value=.03;l.frequency.value=.13;lg.gain.value=.02;l.connect(lg).connect(g.gain);waves.connect(f).connect(g).connect(ac.destination);waves.start();l.start()}
+  ac.resume();bgm()}catch(e){snd=false;b.innerHTML=ICON(false)}}
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():snd&&ac.resume()});
 
 /* ---------- 세 집 궁합 ---------- */
@@ -553,7 +559,7 @@ addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))dir=0});
 new ResizeObserver(()=>{if($('me'))place()}).observe(scene);
 const ok=s=>s&&s.v===2&&s.a&&typeof s.x==='number'&&s.av in AV;
 /* 주소 뒤 #r=코드 로 들어옴. 코드는 폰에 저장돼 다음엔 없어도 됨 */
-const VER='0101194357';
+const VER='0101195140';
 async function newer(){try{const v=(await(await fetch('v.json?'+Date.now(),{cache:'no-store'})).json()).v;if(v&&v!==VER&&sessionStorage.getItem('trip-v')!==v){sessionStorage.setItem('trip-v',v);location.replace(location.pathname+'?p='+v+'#r='+code)}}catch(e){}}
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.p!==1)newer()});
