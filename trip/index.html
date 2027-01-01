@@ -360,7 +360,7 @@ function build(){
  h+='<div class="prop" style="left:'+(END-60)+'px;bottom:4%" aria-hidden="true">'+DOCK+'</div>';
  Q.forEach((q,i)=>h+='<button class="npc" data-i="'+i+'" style="left:'+(nx(i)-39)+'px"><span class="q"></span>'+npc(q.n)+'</button>');
  world.innerHTML=h+'<div class="me" id="me"><div class="in"></div></div>';world.style.width=END+400+'px';
- world.querySelectorAll('.npc').forEach(b=>b.onclick=e=>{e.stopPropagation();if(st.p!==1||busy)return;walkTo(+b.dataset.i)});marks();addShells();sound(false);$('snd').onclick=e=>{e.stopPropagation();sound(!snd)}}
+ world.querySelectorAll('.npc').forEach(b=>b.onclick=e=>{e.stopPropagation();if(st.p!==1||busy)return;!app.classList.contains('full')&&walkTo(+b.dataset.i)});marks();addShells();sound(false);$('snd').onclick=e=>{e.stopPropagation();sound(!snd)}}
 function marks(){world.querySelectorAll('.npc').forEach((b,i)=>{const d=has(Q[i]);b.classList.toggle('done',d);b.firstChild.textContent=d?'완료':'?';b.setAttribute('aria-label',Q[i].n[0]+(d?', 답한 질문 고치기':', 질문 듣기'))});
  $('cnt').textContent=count()+' / '+N;CH.forEach((c,k)=>$('bar').children[k].firstChild.style.width=Q.slice(c[1],c[2]).filter(has).length/(c[2]-c[1])*100+'%')}
 let worn='';
@@ -375,11 +375,11 @@ function tick(t){const dt=Math.min(.05,(t-last)/1000||.016);last=t;let d=dir;
  if((st.x<=40&&d<0)||(st.x>=END+20&&d>0)){dir=0;goal=null}
  if(leave>=0&&Math.abs(nx(leave)-st.x)>110)leave=-1;
  place();raf=requestAnimationFrame(tick)}
-function move(){clearTimeout(auto);if(st.p!==1||busy||app.classList.contains('res')){goal=null;dir=0;return}if(open>=0)shut();if(matchMedia('(prefers-reduced-motion:reduce)').matches&&goal!==null){st.x=goal;goal=null;place();save();arrive(true);return}
+function move(){clearTimeout(auto);if(st.p!==1||busy||app.classList.contains('full')){goal=null;dir=0;return}if(open>=0)shut();if(matchMedia('(prefers-reduced-motion:reduce)').matches&&goal!==null){st.x=goal;goal=null;place();save();arrive(true);return}
  $('me').classList.add('walk');if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
 let want=-1;
 function walkTo(i){leave=-1;want=i;goal=i>=N?END:nx(i)+(st.x>nx(i)?72:-72);if(Math.abs(goal-st.x)<6||open===i){goal=null;arrive(true)}else{dir=0;move()}}
-function arrive(){if(app.classList.contains('res'))return;let b=-1,bd=100;for(let i=0;i<N;i++){const d=Math.abs(nx(i)-st.x);if(d<bd){bd=d;b=i}}
+function arrive(){if(app.classList.contains('full'))return;let b=-1,bd=100;for(let i=0;i<N;i++){const d=Math.abs(nx(i)-st.x);if(d<bd){bd=d;b=i}}
  const w=want;want=-1;
  if(b>=0&&(w===b||(!has(Q[b])&&leave!==b))){face1=nx(b)>=st.x?1:-1;place();ask(b);return}
  if(st.x>END-70&&count()===N){finish();boom(90);tune([523,659,784,1047,1319]);return}
@@ -389,10 +389,10 @@ function arrive(){if(app.classList.contains('res'))return;let b=-1,bd=100;for(le
 const focus=()=>panel.querySelector('h1,h2')?.focus({preventScroll:true});
 function mode(full){clearInterval(poll);seq++;resBtn();bindReset();app.classList.toggle('full',full);$('shn').hidden=$('hud').hidden=$('chap').hidden=st.p!==1||full;panel.scrollTop=0;place()}
 /* 처음에 세 곳을 사진으로 소개 */
-function places(){st.p=0;
- panel.innerHTML='<div><h1 tabindex="-1">베트남, 어디로 갈까요?</h1><p>세 곳을 먼저 둘러보고 게임을 시작해요.</p>'+PL.map(p=>'<section class="card place"><div class="ph">'+p.f.map(f=>'<figure><img src="'+f.u+'" alt="'+p.n+' '+f.c+'" referrerpolicy="no-referrer" loading="lazy"><figcaption>'+f.c+'</figcaption></figure>').join('')+'</div><div class="tx"><h3>'+p.n+' <span>'+p.t+'</span></h3><ul>'+p.g.map(x=>'<li>'+x+'</li>').join('')+'</ul><small>'+p.m+'</small>'+flt(p.n)+'</div></section>').join('')+'<button class="go" id="pn">둘러봤어요, 시작하기</button><button class="txt" data-res hidden></button><p class="cr">비행시간은 인천 직항, 날씨는 평년 기준이에요.<br>사진: '+PL.flatMap(p=>p.f).map(f=>'<a href="'+f.p+'" target="_blank" rel="noopener">'+f.w+'</a>').join(', ')+', Wikimedia Commons. 화면에 맞게 잘라서 보여줘요.</p></div>';
+function places(next){if(!next)st.p=0;
+ panel.innerHTML='<div><h1 tabindex="-1">베트남, 어디로 갈까요?</h1><p>세 곳을 먼저 둘러보고 게임을 시작해요.</p>'+PL.map(p=>'<section class="card place"><div class="ph">'+p.f.map(f=>'<figure><img src="'+f.u+'" alt="'+p.n+' '+f.c+'" referrerpolicy="no-referrer" loading="lazy"><figcaption>'+f.c+'</figcaption></figure>').join('')+'</div><div class="tx"><h3>'+p.n+' <span>'+p.t+'</span></h3><ul>'+p.g.map(x=>'<li>'+x+'</li>').join('')+'</ul><small>'+p.m+'</small>'+flt(p.n)+'</div></section>').join('')+'<button class="go" id="pn">'+(!next?'둘러봤어요, 시작하기':st.p===2?'우리 집 결과 보기':'하던 질문 이어서 하기')+'</button><button class="txt" data-res hidden></button><p class="cr">비행시간은 인천 직항, 날씨는 평년 기준이에요.<br>사진: '+PL.flatMap(p=>p.f).map(f=>'<a href="'+f.p+'" target="_blank" rel="noopener">'+f.w+'</a>').join(', ')+', Wikimedia Commons. 화면에 맞게 잘라서 보여줘요.</p></div>';
  panel.querySelectorAll('.ph img').forEach(i=>i.onerror=()=>i.closest('figure').classList.add('no'));
- $('pn').onclick=()=>{st.seen=1;save();intro();focus()};mode(true)}
+ $('pn').onclick=()=>{st.seen=1;save();next?next():intro();focus()};mode(true)}
 function intro(){if(!st.seen)return places();st.p=0;
  panel.innerHTML='<div><h1 tabindex="-1">베트남 여행 취향 게임</h1><p>우리 집을 고르고 해변 길을 걸으며 질문 12개에 답해주세요. 한 집에서 한 번만 하면 돼요. 고른 답에 따라 아가의 소품이 달라져요. 2분쯤 걸려요.</p><div class="pick" role="group" aria-label="우리 집 고르기">'+AV.map((a,i)=>'<button data-i="'+i+'" aria-pressed="'+(st.av===i)+'">'+avatar(i,{},'4 14 72 80')+a[0]+'</button>').join('')+'</div><button class="go" id="next" style="margin-top:4px">걸어가기 시작</button><button class="txt" id="pv">여행지 다시 보기</button><button class="txt" data-res hidden></button></div>';
  $('pv').onclick=()=>{places();focus()};const b=$('next');
@@ -547,8 +547,8 @@ function boot(){let h=(location.hash.match(/r=([\w-]+)/)||[])[1]||'';try{h=h||lo
 function gate(t,m,b){panel.innerHTML='<div><h1 tabindex="-1">'+t+'</h1><p>'+m+'</p>'+(b?'<button class="go" id="rt">다시 해보기</button>':'')+'</div>';if(b)$('rt').onclick=enter}
 async function enter(){try{await load()}catch(e){return e.code==='code'?gate('링크가 맞지 않아요','링크를 다시 눌러보거나, 보내준 분에게 물어봐 주세요.'):gate('연결이 안 돼요','인터넷을 확인하고 다시 눌러주세요.',1)}
  const m=room.votes.find(o=>o.me);if(st.p&&!m)push();else if(m&&st.p){sync='ok';if(JSON.stringify(m.a)!==JSON.stringify(st.a))push()}
- const left=N-count();if(st.p===2&&left){st.p=1;st.x=90;st.w=-1;save();return controls('질문이 바뀌었어요. '+left+'개만 더 답해주세요.')}
- if(st.p===2)finish();else if(st.p===1)controls();else intro()}
+ const left=N-count();let msg;if(st.p===2&&left){st.p=1;st.x=90;st.w=-1;save();msg='질문이 바뀌었어요. '+left+'개만 더 답해주세요.'}
+ places(st.p===2?finish:st.p===1?()=>controls(msg):null)}
 addEventListener('hashchange',()=>location.reload());
 boot();
 }
