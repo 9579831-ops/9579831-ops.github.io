@@ -500,7 +500,7 @@ function bindReset(){panel.querySelectorAll('[data-reset]').forEach(b=>b.onclick
  if(!b.dataset.y){b.dataset.y=1;b.textContent='한 번 더 누르면 내 답이 모두 지워져요';return}
  b.disabled=true;b.textContent='지우고 있어요';busy=true;clearTimeout(timer);again=false;
  for(let n=0;sending&&n<130;n++)await new Promise(f=>setTimeout(f,100));clearTimeout(timer);
- try{const d=await rpc('trip_del',{p_code:code,p_key:st.key});setRoom(d);const av=st.av;st=fresh();st.av=av;st.seen=1;sync='';leave=-1;busy=false;save();shellBox();clearInterval(poll);seq++;app.classList.remove('res');$('crowd')?.remove();dress();marks();intro();focus()}
+ try{const d=await rpc('trip_del',{p_code:code,p_key:st.key});setRoom(d);const av=st.av;st=fresh();st.av=av;st.seen=1;sync='';leave=-1;busy=false;save();shellBox();clearInterval(poll);seq++;app.classList.remove('res');$('crowd')?.remove();dress();marks();places();focus()}
  catch(e){busy=false;b.disabled=false;delete b.dataset.y;b.textContent='지우지 못했어요. 인터넷을 확인하고 다시 눌러주세요'}})}
 const toP=v=>{const o={name:v.name,av:v.av,me:v.me,at:v.at,n:total(v),a:v.a};Q.forEach(q=>{const x=v.a[q.id];o[q.id]=x===undefined?'':q.m?(x||[]).join(';'):q.o?(q.o[x]??''):String(x).trim()});return o};
 function crowd(P){$('crowd')?.remove();const c=document.createElement('div');c.className='crowd';c.id='crowd';c.innerHTML=P.map(o=>'<div><span>'+esc(o.name)+'</span>'+avatar(AV[o.av]?o.av:0,o.a)+'</div>').join('');scene.append(c)}
@@ -541,9 +541,13 @@ addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))dir=0});
 new ResizeObserver(()=>{if($('me'))place()}).observe(scene);
 const ok=s=>s&&s.v===2&&s.a&&typeof s.x==='number'&&s.av in AV;
 /* 주소 뒤 #r=코드 로 들어옴. 코드는 폰에 저장돼 다음엔 없어도 됨 */
+const VER='0101160858';
+async function newer(){try{const v=(await(await fetch('v.json?'+Date.now(),{cache:'no-store'})).json()).v;if(v&&v!==VER&&sessionStorage.getItem('trip-v')!==v){sessionStorage.setItem('trip-v',v);location.replace(location.pathname+'?p='+v+'#r='+code)}}catch(e){}}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.p!==1)newer()});
 function boot(){let h=(location.hash.match(/r=([\w-]+)/)||[])[1]||'';try{h=h||localStorage.getItem(K+'-r')||'';if(h)localStorage.setItem(K+'-r',h);const d=JSON.parse(localStorage.getItem(K));if(ok(d)&&d.key)st=d}catch(e){}
  code=h;build();dress();if(!h)return gate('초대 링크로 들어와 주세요','가족 단톡방에 있는 링크를 눌러야 시작할 수 있어요.');
- $('hud').hidden=true;gate('베트남 여행 취향 게임','불러오고 있어요.');enter()}
+ $('hud').hidden=true;gate('베트남 여행 취향 게임','불러오고 있어요.');newer();enter()}
 function gate(t,m,b){panel.innerHTML='<div><h1 tabindex="-1">'+t+'</h1><p>'+m+'</p>'+(b?'<button class="go" id="rt">다시 해보기</button>':'')+'</div>';if(b)$('rt').onclick=enter}
 async function enter(){try{await load()}catch(e){return e.code==='code'?gate('링크가 맞지 않아요','링크를 다시 눌러보거나, 보내준 분에게 물어봐 주세요.'):gate('연결이 안 돼요','인터넷을 확인하고 다시 눌러주세요.',1)}
  const m=room.votes.find(o=>o.me);if(st.p&&!m)push();else if(m&&st.p){sync='ok';if(JSON.stringify(m.a)!==JSON.stringify(st.a))push()}
