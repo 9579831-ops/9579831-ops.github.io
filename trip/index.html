@@ -226,6 +226,13 @@ canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index
 .row{padding:3px 0}.row>div>b{color:var(--coral);font-weight:700;padding-top:1px}.row i{margin:7px 0 3px}.card .row>small{font-size:14px}
 .pass dl dt,.card dl dt{margin-top:16px}.pass dd,.card dl:not(.facts) dd{margin-top:4px}.facts dt{margin-top:0!important}
 .duo{align-items:start;gap:10px 14px}.duo>b{padding-top:1px;white-space:nowrap}.card h4{margin:14px 0 8px}
+.rec .eye{display:block;color:var(--gold);font-weight:600;font-size:15px;margin-bottom:2px}.rec h1{font-size:40px;margin:0 0 4px}.rec .card{margin-bottom:14px}.rec .card>small{display:block;margin-top:10px;line-height:1.6;color:var(--sub);font-size:14.5px;text-wrap:pretty}
+.vt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;margin-top:4px}.vt th,.vt td{padding:10px 2px;text-align:center;font-weight:400;border-bottom:1px solid var(--line);word-break:keep-all}.vt th{color:var(--sub);font-size:14px}.vt tr:last-child>*{border:0}.vt tr>th:first-child{text-align:left;padding-left:8px;font-size:16px;color:var(--ink)}.vt .win>*{background:#fdf0ec}.vt .win th:first-child{font-weight:700;color:#b53c28;border-radius:10px 0 0 10px}.vt .win td:last-child{border-radius:0 10px 10px 0}.vt .o{color:#b53c28;font-weight:700}.vt span,.vt i{color:var(--sub);font-style:normal}
+.same{margin:16px 0 8px!important}.pick1{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.pick1 b{color:var(--gold);font-size:14px;flex:none}.pick1 span{font-size:18px;font-weight:600}
+.air{display:grid;grid-template-columns:1fr 1fr;gap:10px}.air span{background:var(--sheet);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--sub)}.air b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;margin:2px 0}
+.stay{font-size:18px;font-weight:600;margin:0 0 8px}.dots{list-style:none;margin:0;padding:0}.dots li{position:relative;padding:3px 0 3px 18px;line-height:1.55}.dots li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.line{list-style:none;margin:6px 0 0;padding:0}.line li{display:flex;gap:14px;padding:0 0 16px;position:relative}.line li:last-child{padding:0}.line li>b{flex:none;width:42px;height:28px;border-radius:14px;background:var(--teal);color:#fff;font-size:13.5px;display:grid;place-items:center;z-index:1}.line li:not(:last-child)::before{content:"";position:absolute;left:20px;top:28px;bottom:0;width:2px;background:var(--line)}.line strong{display:block;font-weight:600;font-size:17px}.line span{line-height:1.55;font-size:15.5px;color:var(--sub)}.line strong{color:var(--ink)}
+.money{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:10px 0 0;border:0;padding:0}.money dt{margin:0!important;font-size:15.5px;color:var(--ink)}.money dd{margin:0!important;font-weight:600;font-variant-numeric:tabular-nums}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="skin" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#ffe6cf"/><stop offset=".7" stop-color="#ffd6b4"/><stop offset="1" stop-color="#f3b88d"/></radialGradient><linearGradient id="hA" x2="0" y2="1"><stop stop-color="#8fcfcb"/><stop offset="1" stop-color="#d9f2ec"/></linearGradient><linearGradient id="hB" x2="0" y2="1"><stop stop-color="#5faaa9"/><stop offset="1" stop-color="#bfe6e0"/></linearGradient></defs></svg><div class="app" id="app">
 <div class="scene" id="scene">
@@ -239,7 +246,7 @@ canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index
 </div>
 <div class="panel" id="panel" aria-live="polite"><h1>베트남 여행 취향 게임</h1><p>해변을 준비하고 있어요.</p></div>
 </div>
-<script src="g3.js?v=0101195140"></script>
+<script src="g3.js?v=0102000229"></script>
 <script>
 {
 /* n: 묻는 사람. 아바타 소품은 LOOK에서 고른 답으로 정함 */
@@ -439,7 +446,7 @@ function ask(i){clearTimeout(auto);open=i;const q=Q[i],v=st.a[q.id];st.w=i;save(
 function done(i){leave=i;save();marks();push();const same=sameAs(Q[i]);const nw=lookSig()!==worn,got=nw?gain(Q[i]):'';if(nw)dress(1);const f=count()===N,c=chOf(i),end=Q.slice(CH[c][1],CH[c][2]).every(has);controls(f?'질문을 모두 끝냈어요. 배를 타러 가요!':end?c+1+'장을 다 끝냈어요!':(got||YES[i%YES.length])+(same?'<br>'+same:''));cheer(i);if(end){boom(f?90:50);tune([523,659,784,1047])}else tune([659,880]);clearTimeout(auto);if(f)auto=setTimeout(()=>{if(st.p===1&&open<0)ending()},2100)}
 function finish(){st.p=2;open=-1;const sc=score();if(sc&&(st.a._g?.s||0)<sc){st.a._g={s:sc,m:Math.max(0,...Object.values(runs()).map(x=>x[1]))};sync='';if(!sending)push()}save();const t=T[ix(st.a,'plan')];
  const ds=st.a.dest||[],d=ds.length===1?ix(st.a,'dest'):3,go=[['DAD','다낭'],['CXR','나트랑'],['PQC','푸꾸옥'],['VN','베트남 어디든']][d]||['VN','베트남'];if(ds.length>1)go[1]=ds.join(', ');const D=DAY[ix(st.a,'plan')];
- panel.innerHTML='<div><div class="pass"><div class="seal">도착!</div><div>'+esc(st.name)+' 여행 타입</div><h2 class="type" tabindex="-1">'+t[0]+'</h2><p style="margin:0">'+t[1]+'</p><div class="route"><span>ICN<small>인천</small></span><i></i><span>'+go[0]+'<small>'+go[1]+'</small></span></div><p style="margin:14px 0 0;font-size:15px">어울리는 하루 예시</p><div class="day" style="margin-top:4px"><b>오전</b><span>'+D[0]+'</span><b>낮</b><span>'+D[1]+'</span><b>저녁</b><span>'+D[2]+'</span></div>'+(st.a._g?.s?'<div class="badge">'+MANGO+'달리기 '+num(st.a._g.s)+'점</div>':'')+'</div><p id="hint" role="status"></p><div id="act"></div>'+(D3&&!calm()?'<button class="go alt" id="again">'+(st.a._g?.s?'달리기 기록 다시 도전하기':'달리기에 도전하기')+'</button>':'')+'<button class="go" data-res hidden></button><div class="pass" style="margin-top:20px"><b>내가 고른 답</b><dl style="margin-top:6px">'+Q.map(q=>'<dt>'+q.s+'</dt><dd>'+rich(q)+'</dd>').join('')+'</dl></div><button class="txt" id="back">답 고치러 가기</button><button class="txt" id="copy">답변 복사하기</button><button class="txt" data-reset>답변 초기화</button><button class="txt" id="re">이 폰으로 다른 집이 하기</button><div id="msg" role="status"></div><textarea id="raw" readonly hidden aria-label="답변 내용"></textarea></div>';
+ panel.innerHTML='<div><div class="pass"><div class="seal">도착!</div><div>'+esc(st.name)+' 여행 타입</div><h2 class="type" tabindex="-1">'+t[0]+'</h2><p style="margin:0">'+t[1]+'</p><div class="route"><span>ICN<small>인천</small></span><i></i><span>'+go[0]+'<small>'+go[1]+'</small></span></div><p style="margin:14px 0 0;font-size:15px">어울리는 하루 예시</p><div class="day" style="margin-top:4px"><b>오전</b><span>'+D[0]+'</span><b>낮</b><span>'+D[1]+'</span><b>저녁</b><span>'+D[2]+'</span></div>'+(st.a._g?.s?'<div class="badge">'+MANGO+'달리기 '+num(st.a._g.s)+'점</div>':'')+'</div><p id="hint" role="status"></p><button class="go" data-rec hidden>추천 여행지 보기</button><div id="act"></div>'+(D3&&!calm()?'<button class="go alt" id="again">'+(st.a._g?.s?'달리기 기록 다시 도전하기':'달리기에 도전하기')+'</button>':'')+'<button class="go" data-res hidden></button><div class="pass" style="margin-top:20px"><b>내가 고른 답</b><dl style="margin-top:6px">'+Q.map(q=>'<dt>'+q.s+'</dt><dd>'+rich(q)+'</dd>').join('')+'</dl></div><button class="txt" id="back">답 고치러 가기</button><button class="txt" id="copy">답변 복사하기</button><button class="txt" data-reset>답변 초기화</button><button class="txt" id="re">이 폰으로 다른 집이 하기</button><div id="msg" role="status"></div><textarea id="raw" readonly hidden aria-label="답변 내용"></textarea></div>';
  sync2();if(sync!=='ok'&&!sending)push();mode(true);focus();
  $('back').onclick=()=>{st.p=1;save();edits()};if($('again'))$('again').onclick=()=>race(0,1);
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('msg').textContent='복사했어요.'}catch(e){const r=$('raw');r.hidden=false;r.value=text();r.focus();r.select();$('msg').textContent='자동 복사가 안 돼요. 아래 글을 길게 눌러 복사해주세요.'}};
@@ -490,6 +497,28 @@ function together(){const H=homes(),B=$('body');
  +'<small>궁합은 보기에서 고르는 질문 '+F.r.length+'개에서 같은 답에 모인 집이 많을수록 올라가요. 상관없음은 맞는 걸로 세요.</small>';
  if(!partied){partied=true;setTimeout(()=>{boom(80);tune([523,659,784,1047,1319])},250)}}
 
+/* ---------- 추천 결과: 세 집 답으로 여행지를 계산하고, 짜 둔 일정은 초대 링크로만 받아옴 ---------- */
+let recNext=null;
+function rec(next){if(next!==undefined)recNext=next;const H=homes();if(!H)return places(recNext);clearTimeout(auto);seq++;clearInterval(poll);
+ const P=H.map(toP),top=topDest(P),one=top.length===1,d=top[0],pl=PL.find(p=>p.n===d),R=one&&room.rec?.dest===d?room.rec:null,q=Q.find(x=>x.id==='dest'),F=fit(H);
+ const mark=(o,v)=>{const a=o.dest.split(';');return a.includes(v)?'<b class="o">골랐어요</b>':a.includes('상관없음')?'<span>상관없음</span>':'<i>-</i>'},yes=v=>P.filter(o=>o.dest.split(';').some(x=>x===v||x==='상관없음')).length;
+ const hit=['nights','plan','type',{'다낭':'danang','나트랑':'nt','푸꾸옥':'pq'}[d]].map(i=>F.r.find(x=>x.q.id===i)).filter(x=>x&&x.all.length),T=s=>esc(s);
+ panel.innerHTML='<div class="rec"><small class="eye">세 집 설문 결과로 고른 추천 여행지</small><h1 tabindex="-1">'+(one?d:top.join(', '))+'</h1><p>'+(one?(yes(d)===3?'세 집 모두 괜찮다고 한 곳이에요.':yes(d)+'집이 괜찮다고 해서 가장 많아요.'):top.length+'곳이 똑같이 나왔어요. 한 곳을 같이 골라주세요.')+'</p>'
+ +(one?'<section class="card place"><div class="ph">'+pl.f.map(f=>'<figure><img src="'+f.u+'" alt="'+d+' '+f.c+'" referrerpolicy="no-referrer"><figcaption>'+f.c+'</figcaption></figure>').join('')+'</div></section><p class="cr" style="margin:-6px 2px 14px">사진: '+pl.f.map(f=>'<a href="'+f.p+'" target="_blank" rel="noopener">'+f.w+'</a>').join(', ')+'</p>':'')
+ +'<div class="card"><h3>왜 '+(one?d+'이에요?':'이렇게 나왔나요?')+'</h3><table class="vt"><tr><th></th>'+P.map(o=>'<th>'+T(o.name)+'</th>').join('')+'</tr>'+q.o.slice(0,3).sort((a,b)=>yes(b)-yes(a)).map(v=>'<tr'+(top.includes(v)?' class="win"':'')+'><th>'+v+'</th>'+P.map(o=>'<td>'+mark(o,v)+'</td>').join('')+'</tr>').join('')+'</table>'
+ +(hit.length?'<h4 class="same">세 집이 통한 답</h4>'+hit.map(x=>'<div class="row"><small>'+x.q.s+'</small>'+labs(x.all)+'</div>').join(''):'')+'</div>'
+ +(R?'<div class="card"><h3>언제 갈까요?</h3>'+R.when.map(w=>'<div class="pick1"><b>'+T(w[0])+'</b><span>'+T(w[1])+'</span></div>').join('')+'<small>'+T(R.whenWhy)+'</small></div>'
+ +'<div class="card"><h3>비행기</h3><div class="air"><span>가는 편<b>'+T(R.fly.go[0])+'</b>'+T(R.fly.go[1])+'</span><span>오는 편<b>'+T(R.fly.back[0])+'</b>'+T(R.fly.back[1])+'</span></div><small>'+T(R.fly.why)+'</small></div>'+flt(d)
+ +'<div class="card"><h3>숙소</h3><p class="stay">'+T(R.stay.n)+'</p><ul class="dots">'+R.stay.p.map(x=>'<li>'+T(x)+'</li>').join('')+'</ul><small>'+T(R.stay.w)+'</small></div>'
+ +'<div class="card"><h3>'+T(R.len)+' 코스</h3><ol class="line">'+R.days.map(x=>'<li><b>'+T(x[0])+'</b><span><strong>'+T(x[1])+'</strong>'+T(x[2])+'</span></li>').join('')+'</ol></div>'
+ +'<div class="card"><h3>예상 경비</h3><p class="sum" style="margin:0 0 4px">어른 1인당 '+T(R.cost.sum)+'</p><dl class="money">'+R.cost.r.map(x=>'<dt>'+T(x[0])+'</dt><dd>'+T(x[1])+'</dd>').join('')+'</dl><small>'+T(R.cost.n)+'</small></div><p class="cr">'+T(R.note)+'</p>'
+ :one?(room.rec?'<div class="card"><p style="margin:0">답이 바뀌어서 추천 여행지도 바뀌었어요. 날짜와 코스는 새로 짜야 해요.</p></div>':'')+flt(d):top.map(n=>flt(n)).join(''))
+ +'<button class="go" id="r1">'+(st.p===2?'우리 집 결과 보기':st.p===1?'하던 질문 이어서 하기':'게임 하러 가기')+'</button><button class="txt" data-res hidden></button><button class="txt" id="r2">여행지 세 곳 비교하기</button></div>';
+ panel.querySelectorAll('.ph img').forEach(i=>i.onerror=()=>i.closest('figure').classList.add('no'));
+ const off=()=>{app.classList.remove('res');$('crowd')?.remove()};
+ $('r1').onclick=()=>{off();recNext?recNext():st.p===2?finish():st.p===1?controls():intro();focus()};$('r2').onclick=()=>{off();places(recNext);focus()};
+ app.classList.add('res');mode(true);crowd(P);if(!partied){partied=true;setTimeout(()=>boom(80),300)}}
+
 /* ---------- 다른 집 답 맞히기 ---------- */
 const GQ=['type','dest','plan'];let G=null;
 const gkey=o=>{let h=7;for(const c of JSON.stringify(Q.map(q=>o.a[q.id]??0)))h=(h*31+c.codePointAt(0))|0;return o.name+'|'+h},gdone=o=>(st.gs||{})[gkey(o)];
@@ -510,7 +539,7 @@ const FTIP=(()=>{const D=['다낭','나트랑','푸꾸옥'],c=(n,b)=>{const a=FL
 /* ---------- 모두의 결과 ---------- */
 let seq=0,poll=0,tab=0,who=null,sig='';
 const total=o=>Q.filter(q=>q.id in o.a).length,full=()=>room?room.votes.filter(o=>total(o)===N).length:0;
-const resBtn=()=>panel.querySelectorAll('[data-res]').forEach(b=>{b.hidden=!room;const H=homes();b.textContent=H?'우리 세 집 궁합 보기':'모두의 답 보기'+(room?' ('+full()+'/'+room.fams.length+'집 완료)':'');b.onclick=()=>{tab=H?2:0;who=null;results()}});
+const resBtn=()=>{panel.querySelectorAll('[data-rec]').forEach(b=>{b.hidden=!homes();b.onclick=()=>{rec(null);focus()}});resBtn0()},resBtn0=()=>panel.querySelectorAll('[data-res]').forEach(b=>{b.hidden=!room;const H=homes();b.textContent=H?'우리 세 집 궁합 보기':'모두의 답 보기'+(room?' ('+full()+'/'+room.fams.length+'집 완료)':'');b.onclick=()=>{tab=H?2:0;who=null;results()}});
 /* 저장 상태를 마지막 화면에 알림 */
 function sync2(){resBtn();const h=$('hint'),x=$('act');if(!h||st.p!==2)return;x.innerHTML='';
  h.textContent=sync==='ok'?'답이 저장됐어요. 다른 가족도 바로 볼 수 있어요.':sync==='taken'?'우리 집 답이 다른 폰에도 있어요.':sync==='fail'?'저장하지 못했어요. 인터넷을 확인해주세요. 답은 이 폰에 남아 있어요.':sync==='full'||sync==='code'?'저장할 수 없는 링크예요. 링크를 보내준 분에게 알려주세요.':'답을 저장하고 있어요.';
@@ -559,7 +588,7 @@ addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))dir=0});
 new ResizeObserver(()=>{if($('me'))place()}).observe(scene);
 const ok=s=>s&&s.v===2&&s.a&&typeof s.x==='number'&&s.av in AV;
 /* 주소 뒤 #r=코드 로 들어옴. 코드는 폰에 저장돼 다음엔 없어도 됨 */
-const VER='0101195140';
+const VER='0102000229';
 async function newer(){try{const v=(await(await fetch('v.json?'+Date.now(),{cache:'no-store'})).json()).v;if(v&&v!==VER&&sessionStorage.getItem('trip-v')!==v){sessionStorage.setItem('trip-v',v);location.replace(location.pathname+'?p='+v+'#r='+code)}}catch(e){}}
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.p!==1)newer()});
@@ -570,7 +599,7 @@ function gate(t,m,b){panel.innerHTML='<div><h1 tabindex="-1">'+t+'</h1><p>'+m+'<
 async function enter(){try{await load()}catch(e){return e.code==='code'?gate('링크가 맞지 않아요','링크를 다시 눌러보거나, 보내준 분에게 물어봐 주세요.'):gate('연결이 안 돼요','인터넷을 확인하고 다시 눌러주세요.',1)}
  const m=room.votes.find(o=>o.me);if(st.p&&!m)push();else if(m&&st.p){sync='ok';if(JSON.stringify(m.a)!==JSON.stringify(st.a))push()}
  const left=N-count();let msg;if(st.p===2&&left){st.p=1;st.x=90;st.w=-1;save();msg='질문이 바뀌었어요. '+left+'개만 더 답해주세요.'}
- places(st.p===2?finish:st.p===1?()=>controls(msg):null)}
+ const nx=st.p===2?finish:st.p===1?()=>controls(msg):null;homes()?rec(nx):places(nx)}
 addEventListener('hashchange',()=>location.reload());
 boot();
 }
