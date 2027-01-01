@@ -207,7 +207,7 @@ html{background:var(--sheet)}.app{background:#ecd2a0}.scene{isolation:isolate}.m
 /* 둥근 모서리는 풍경 쪽에 그림. 스크롤되는 판에 직접 주면 일부 기기에서 모서리가 비어 보임 */
 .panel{margin-top:0;border-radius:0;box-shadow:none;padding-top:4px}
 .scene::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:27px;border-radius:26px 26px 0 0;background:var(--sheet);z-index:6;box-shadow:0 -14px 30px -18px #0d2f3873;pointer-events:none}
-.place .wind{display:block;margin-top:4px}.flt p+p{margin-top:0}</style></head><body>
+.place .wind{display:block;margin-top:4px}.flt p+p{margin-top:0}.many .opt::before{border-radius:6px}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="skin" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#ffe6cf"/><stop offset=".7" stop-color="#ffd6b4"/><stop offset="1" stop-color="#f3b88d"/></radialGradient><linearGradient id="hA" x2="0" y2="1"><stop stop-color="#8fcfcb"/><stop offset="1" stop-color="#d9f2ec"/></linearGradient><linearGradient id="hB" x2="0" y2="1"><stop stop-color="#5faaa9"/><stop offset="1" stop-color="#bfe6e0"/></linearGradient></defs></svg><div class="app" id="app">
 <div class="scene" id="scene">
 <div aria-hidden="true"><div class="sky on" style="background:linear-gradient(#58b9dc,#a8dfe9 55%,#fdf3dc)"><i style="background:#ffd968"></i></div><div class="sky" style="background:linear-gradient(#2f9bd6,#8fd6ec 60%,#e4f7f4)"><i style="background:#fff0a8;top:14%"></i></div><div class="sky" style="background:linear-gradient(#ff9f63,#ffe9b4)"><i style="background:#fff3c4;top:46%"></i></div><div class="sky" style="background:linear-gradient(#26346f,#7a5a9e 42%,#f08a72 78%,#ffd39a)"><i style="background:#fff6d8;top:18%;width:40px;height:40px"></i></div></div>
@@ -224,18 +224,18 @@ html{background:var(--sheet)}.app{background:#ecd2a0}.scene{isolation:isolate}.m
 {
 /* n: 묻는 사람. 아바타 소품은 LOOK에서 고른 답으로 정함 */
 const Q=[
-{id:'nights',s:'여행 일수',q:'며칠 다녀오면 좋을까요?',h:'새벽이나 이른 아침 비행기를 탈 때 기준이에요.',o:['3박 5일','4박 6일'],n:['배낭여행자 준','person','straw','#c98a2b']},
-{id:'fly',s:'선호 비행 시간',q:'비행기는 언제 타는 게 좋아요?',o:['늦은 저녁 출발, 늦게 도착. 밤비행기','애들 재우면서 가기. 새벽 비행 OK','하루 풀로 놀기. 아침 6시 비행기','상관없음'],n:['졸린 승무원','person','bun','#1f6f8b']},
-{id:'week',s:'선호 출발 주간',q:'언제 출발하면 좋을까요?',h:'되는 때를 모두 골라주세요.',m:1,o:['3월 말','4월 초-중순','4월 말','상관없음'],n:['꽃 파는 할머니','person','grey','#d46a9a']},
+{id:'nights',s:'여행 일수',q:'며칠 다녀오면 좋을까요?',h:'새벽이나 이른 아침 비행기를 탈 때 기준이에요.',m:1,o:['3박 5일','4박 6일'],n:['배낭여행자 준','person','straw','#c98a2b']},
+{id:'fly',s:'선호 비행 시간',q:'비행기는 언제 타는 게 좋아요?',m:1,o:['늦은 저녁 출발, 늦게 도착. 밤비행기','애들 재우면서 가기. 새벽 비행 OK','하루 풀로 놀기. 아침 6시 비행기','상관없음'],n:['졸린 승무원','person','bun','#1f6f8b']},
+{id:'week',s:'선호 출발 주간',q:'언제 출발하면 좋을까요?',m:1,o:['3월 말','4월 초-중순','4월 말','상관없음'],n:['꽃 파는 할머니','person','grey','#d46a9a']},
 {id:'no',s:'불가한 일정',q:'3월과 4월 중에 안 되는 날이 있나요?',t:'예: 4월 5일은 가족 행사. 없으면 비워두세요.',n:['선착장 선장님','person','captain','#1d3d63']},
-{id:'dest',s:'끌리는 여행지',q:'다낭, 나트랑, 푸꾸옥 중에 평소 좋아했거나 가보고 싶었던 곳이 있나요?',o:['다낭','나트랑','푸꾸옥','상관없음'],n:['조종사 비오','person','pilot','#27508f']},
-{id:'danang',s:'다낭에서 끌리는 것',q:'다낭에 간다면 가장 끌리는 것은?',o:['바나힐 케이블카와 골든브리지','호이안 올드타운과 등불 야경','미케비치 앞 리조트에서 쉬기','시장 구경과 맛집, 마사지'],n:['다낭 사는 란','person','long','#e0588f']},
-{id:'nt',s:'나트랑에서 끌리는 것',q:'나트랑에 간다면 가장 끌리는 것은?',o:['빈원더스와 바다 건너는 케이블카','머드 온천과 마사지','섬 투어와 물놀이','시내 야시장과 해산물'],n:['나트랑 사는 투이','person','straw','#19a7b5']},
-{id:'pq',s:'푸꾸옥에서 끌리는 것',q:'푸꾸옥에 간다면 가장 끌리는 것은?',o:['빈원더스 놀이공원과 사파리','혼똠섬 해상 케이블카','조용한 해변과 노을','야시장과 해산물'],n:['푸꾸옥 꽃게','crab']},
+{id:'dest',s:'끌리는 여행지',q:'다낭, 나트랑, 푸꾸옥 중에 평소 좋아했거나 가보고 싶었던 곳이 있나요?',m:1,o:['다낭','나트랑','푸꾸옥','상관없음'],n:['조종사 비오','person','pilot','#27508f']},
+{id:'danang',s:'다낭에서 끌리는 것',q:'다낭에 간다면 가장 끌리는 것은?',m:1,o:['바나힐 케이블카와 골든브리지','호이안 올드타운과 등불 야경','미케비치 앞 리조트에서 쉬기','시장 구경과 맛집, 마사지'],n:['다낭 사는 란','person','long','#e0588f']},
+{id:'nt',s:'나트랑에서 끌리는 것',q:'나트랑에 간다면 가장 끌리는 것은?',m:1,o:['빈원더스와 바다 건너는 케이블카','머드 온천과 마사지','섬 투어와 물놀이','시내 야시장과 해산물'],n:['나트랑 사는 투이','person','straw','#19a7b5']},
+{id:'pq',s:'푸꾸옥에서 끌리는 것',q:'푸꾸옥에 간다면 가장 끌리는 것은?',m:1,o:['빈원더스 놀이공원과 사파리','혼똠섬 해상 케이블카','조용한 해변과 노을','야시장과 해산물'],n:['푸꾸옥 꽃게','crab']},
 {id:'spot',s:'가고 싶은 관광지',q:'특별히 가고 싶은 관광지가 있나요?',t:'없으면 비워두고 넘어가도 돼요.',n:['사진가 하루','person','cap','#3a8f5c']},
-{id:'type',s:'여행 스타일',q:'이번 여행, 우리 집은 어떤 스타일이에요?',o:['한량st) 리조트에서 수영하고 먹고 놀기 😎','육아st) 키즈 중심, 아이 위주로 관광지 구성 🤹🏻🎪','감성st) 프라이빗 비치, 모래사장, 그리고 아름다운 우리 🍹','관광st) 인스타 핫플은 다 가봐야 해 🤩 (+쇼핑)'],n:['길잡이 모아','person','non','#ef4a3c']},
-{id:'plan',s:'일정 구성',q:'일정은 어떻게 짜면 좋을까요?',o:['리조트 최고 조하 (안 나가, 호캉스)','대부분 리조트, 하루 정도 투어','둘 다 놓치기 싫소. 리조트, 투어 반반','알차게 비엣남 즐기기'],n:['느릿느릿 거북 씨','turtle']},
-{id:'cost',s:'적당한 경비',q:'여행 경비는 어느 정도가 적당하다고 생각하나요?',o:['성인 1인당 100~120만 원','성인 1인당 120~150만 원','성인 1인당 150~180만 원','좋은 숙소와 여행 만족도가 높다면 조금 더 써도 괜찮음'],n:['환전소 이모','person','bun','#7a5cc2']}];
+{id:'type',s:'여행 스타일',q:'이번 여행, 우리 집은 어떤 스타일이에요?',m:1,o:['한량st) 리조트에서 수영하고 먹고 놀기 😎','육아st) 키즈 중심, 아이 위주로 관광지 구성 🤹🏻🎪','감성st) 프라이빗 비치, 모래사장, 그리고 아름다운 우리 🍹','관광st) 인스타 핫플은 다 가봐야 해 🤩 (+쇼핑)'],n:['길잡이 모아','person','non','#ef4a3c']},
+{id:'plan',s:'일정 구성',q:'일정은 어떻게 짜면 좋을까요?',m:1,o:['리조트 최고 조하 (안 나가, 호캉스)','대부분 리조트, 하루 정도 투어','둘 다 놓치기 싫소. 리조트, 투어 반반','알차게 비엣남 즐기기'],n:['느릿느릿 거북 씨','turtle']},
+{id:'cost',s:'적당한 경비',q:'여행 경비는 어느 정도가 적당하다고 생각하나요?',m:1,o:['성인 1인당 100~120만 원','성인 1인당 120~150만 원','성인 1인당 150~180만 원','좋은 숙소와 여행 만족도가 높다면 조금 더 써도 괜찮음'],n:['환전소 이모','person','bun','#7a5cc2']}];
 const T=[['느긋한 해먹 나무늘보','리조트 밖은 위험해요. 수영장과 조식이면 충분!'],['여유만만 바다거북','푹 쉬다가 가끔 슬쩍 구경 나가는 타입이에요.'],['균형 잡힌 돛단배','쉴 땐 쉬고 놀 땐 노는 반반 타입이에요.'],['호기심 가득 탐험대장','하루가 짧아요. 보고 먹고 다 해봐야 하는 타입!']];
 const AV=[['우리 집 1','#3a2720','boy','#ff8b5c'],['우리 집 2','#4a2c20','pig','#a98be0'],['우리 집 3','#5a3a22','apple','#ff8fab']];
 const CH=[['일정 맞추기',0,4],['어디로 갈까',4,9],['여행 스타일',9,12]],chOf=i=>CH.findIndex(c=>i>=c[1]&&i<c[2]);
@@ -243,7 +243,7 @@ const DAY=[['느긋한 조식과 수영장','아이 낮잠, 어른은 마사지'
 const TIP='<details class="tip"><summary>세 곳 비교해 보기</summary><div><b></b><b>다낭</b><b>나트랑</b><b>푸꾸옥</b><b>느낌</b><span>관광과 도시</span><span>휴양 반, 관광 반</span><span>푹 쉬는 휴양</span><b>갈 때</b><span>약 5시간</span><span>약 5시간 20분</span><span>약 6시간</span><b>올 때</b><span>약 4시간 반</span><span>약 5시간</span><span>약 5시간 15분</span><b>3월</b><span>낮 28도쯤</span><span>낮 29도쯤, 비 적음</span><span>낮 32도쯤, 비 적음</span><b>4월</b><span>낮 30도쯤</span><span>낮 31도쯤, 비 적은 편</span><span>낮 33도쯤, 비가 잦아짐</span></div><p>갈 때 더 오래 걸리는 건 높은 하늘에서 서쪽 바람을 마주 보고 날기 때문이에요. 올 때는 그 바람을 타고 와서 빨라요.</p><p>인천 직항과 평년 날씨 기준이에요. 항공편과 해에 따라 달라요.</p></details>';
 const PL=[{"n": "푸꾸옥", "t": "가장 휴양지다운 섬", "g": ["리조트에서 수영하고 바다 노을까지", "바다 위를 건너는 혼똠섬 케이블카", "빈원더스 놀이공원과 사파리"], "m": "직항으로 갈 때 약 6시간, 올 때 약 5시간 15분. 4월은 비가 잦아져요.", "f": [{"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Jw-marriott-phu-quoc-bai-kem.jpg/960px-Jw-marriott-phu-quoc-bai-kem.jpg", "p": "https://commons.wikimedia.org/wiki/File:Jw-marriott-phu-quoc-bai-kem.jpg", "c": "켐 비치와 리조트", "w": "Vivu Vietnam (CC BY-SA 4.0)"}, {"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Hon_Thom_Cable_Car_aerial_view_Phu_Quoc_Island_Vietnam.jpg/960px-Hon_Thom_Cable_Car_aerial_view_Phu_Quoc_Island_Vietnam.jpg", "p": "https://commons.wikimedia.org/wiki/File:Hon_Thom_Cable_Car_aerial_view_Phu_Quoc_Island_Vietnam.jpg", "c": "혼똠섬 케이블카", "w": "Vivu Vietnam (CC BY-SA 4.0)"}]}, {"n": "나트랑", "t": "휴양 반, 관광 반", "g": ["낮에는 바다와 리조트, 저녁에는 시내 나들이", "마사지와 야시장, 머드 온천이 가까움", "3월과 4월에 비가 적은 편"], "m": "직항으로 갈 때 약 5시간 20분, 올 때 약 5시간.", "f": [{"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Nha_Trang_from_under_canopy.jpg/960px-Nha_Trang_from_under_canopy.jpg", "p": "https://commons.wikimedia.org/wiki/File:Nha_Trang_from_under_canopy.jpg", "c": "시내와 붙어 있는 긴 해변", "w": "Kevin King (CC BY 2.0)"}, {"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Nha_Trang_-_Vinpearl_Cable_Car.jpg/960px-Nha_Trang_-_Vinpearl_Cable_Car.jpg", "p": "https://commons.wikimedia.org/wiki/File:Nha_Trang_-_Vinpearl_Cable_Car.jpg", "c": "빈펄섬 가는 바다 케이블카", "w": "P. Hughes (CC BY 4.0)"}]}, {"n": "다낭", "t": "볼거리 많은 도시 여행", "g": ["바나힐, 호이안, 한시장까지 갈 곳이 많음", "비행기 편수가 가장 많고 비행시간도 짧은 편", "시내 가까이에 미케비치"], "m": "직항으로 갈 때 약 5시간, 올 때 약 4시간 반. 밖으로 다니는 일정이 많아져요.", "f": [{"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Golden_Bridge_at_Ba_Na_Hills_20250718.jpg/960px-Golden_Bridge_at_Ba_Na_Hills_20250718.jpg", "p": "https://commons.wikimedia.org/wiki/File:Golden_Bridge_at_Ba_Na_Hills_20250718.jpg", "c": "바나힐 골든브리지", "w": "DvTor8303 (CC0)"}, {"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Hoi_An_by_night_%2847751%29.jpg/960px-Hoi_An_by_night_%2847751%29.jpg", "p": "https://commons.wikimedia.org/wiki/File:Hoi_An_by_night_%2847751%29.jpg", "c": "호이안의 밤", "w": "Andre Hospers (CC BY 4.0)"}]}];
 const YES=['좋아요!','오, 멋진 선택이에요!','그럴 줄 알았어요!','잘 적어둘게요!','고마워요!'];
-const N=Q.length,GAP=290,X0=330,END=X0+N*GAP,K='trip-live-1';
+const N=Q.length,GAP=290,X0=330,END=X0+N*GAP,K='trip-live-2';
 const $=i=>document.getElementById(i),panel=$('panel'),world=$('world'),scene=$('scene'),app=$('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
@@ -308,9 +308,10 @@ pig:c=>'<path d="M20 35Q18 11 40 11T60 35Q54 22 40 22T20 35z" fill="'+c+'"/><g f
 apple:c=>'<path d="M20 35Q18 11 40 11T60 35Q56 25 49 25 40 20 31 25 24 25 20 35z" fill="'+c+'"/><path d="M40 13Q26 4 33-3q4 1 6 6 1-7 7-8 7 8-6 18z" fill="'+c+'"/><path d="M40 10l-9-4v8zM40 10l9-4v8z" fill="#ffd035"/><circle cx="40" cy="10" r="2.6" fill="#e8a13c"/>'};
 function baby(b,hat,hold,vb,x){const c=b[3],leg=(k,d)=>'<g class="'+k+'"><path d="M'+d+' 103h10v14h-10z" fill="#ffd9b8"/><path d="M'+(d-1)+' 122v-4q0-4 5-4h4q4 0 4 4v4z" fill="#fff"/><path d="M'+(d-1)+' 120h13v3h-13z" fill="#e23d2f"/></g>';
  return '<svg viewBox="'+(vb||'0 0 80 130')+'" aria-hidden="true"><ellipse cx="40" cy="124" rx="22" ry="4" fill="#7a5320" opacity=".28"/>'+leg('legA',28)+leg('legB',42)+'<g class="bodyg"><path d="M27 88q-9 2-11 9" fill="none" stroke="#ffd9b8" stroke-width="7" stroke-linecap="round"/><path d="M27 87q-5 1-7 4" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round"/><path d="M24 107V92q0-13 16-13t16 13v15q0 5-6 5H30q-6 0-6-5z" fill="'+c+'"/><path d="M48 80q8 3 8 12v15q0 5-6 5h-4q6-14 2-32z" fill="#0c2a42" opacity=".12"/><g transform="translate(6 29) scale(.85)">'+x.print+'</g><g class="armA"><path d="M53 88q9 2 11 9" fill="none" stroke="#ffd9b8" stroke-width="7" stroke-linecap="round"/><path d="M53 87q5 1 7 4" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round"/></g><g transform="translate(-10 10) scale(1.25)"><circle cx="20" cy="41" r="4" fill="#f3bd93"/><circle cx="60" cy="41" r="4" fill="#f3bd93"/><ellipse cx="40" cy="38" rx="20.500" ry="19.500" fill="url(#skin)"/><g class="fn">'+face+'</g><g class="fh">'+HAPPY+'</g>'+BH[b[2]](b[1])+'<path d="M27.5 19.500q5-4.800 12-5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.6" stroke-linecap="round"/>'+(HAT[hat]||'')+'</g><g transform="translate(4 28) scale(.9)">'+x.lei+'</g><g transform="translate(-3 0)">'+x.case+'</g><g transform="translate(5 32) scale(.86)">'+(HOLD[hold]||'')+'</g></g></svg>'}
-const avatar=(av,a,vb)=>{const g=k=>LOOK[k][a[k]]?.[0]||'',v=AV[av];return baby(v,g('plan'),g('type'),vb,{print:g('dest'),case:g('nights'),lei:lei(a.week||[])})};
+const ix=(a,k)=>{const v=a[k];return Array.isArray(v)?Q.find(q=>q.id===k).o.indexOf(v[0]):v};
+const avatar=(av,a,vb)=>{const g=k=>LOOK[k][ix(a,k)]?.[0]||'',v=AV[av];return baby(v,g('plan'),g('type'),vb,{print:g('dest'),case:g('nights'),lei:lei(a.week||[])})};
 const me=()=>avatar(st.av,st.a);
-const gain=q=>q.id==='week'?'꽃목걸이를 걸었어요!':LOOK[q.id]?.[st.a[q.id]]?.[1]||'';
+const gain=q=>q.id==='week'?'꽃목걸이를 걸었어요!':LOOK[q.id]?.[ix(st.a,q.id)]?.[1]||'';
 const win='<rect width="24" height="30" rx="2" fill="#5b3a1e"/><path d="M3 3h8v24H3zM13 3h8v24h-8z" fill="#ffe08a"/>';
 const PR={
 palm:'<svg width="160" height="215" viewBox="0 0 160 215"><ellipse cx="80" cy="211" rx="34" ry="5" fill="#7a5320" opacity=".25"/><path d="M72 212Q88 128 64 58l13-4q26 74 13 158z" fill="#a4673a"/><path d="M82 212q13-84-9-156l4-2q26 74 13 158z" fill="#7d4a26"/><path d="M75 190l14 2M78 165l14 2M79 140l13 1M77 115l12 1M73 92l11 0" stroke="#7d4a26" stroke-width="2.5"/><g fill="#0f7a4e"><path d="M70 56Q30 60 14 112q22-38 56-50z"/><path d="M70 56Q118 58 136 112 108 74 70 62z"/><path d="M70 56Q60 10 92 0q2 32-18 56z"/></g><g fill="#1b9c66"><path d="M70 56Q24 16-2 60q40-18 72 2z"/><path d="M70 56Q118 10 158 52q-46-16-88 8z"/></g><path d="M66 54Q30 34 4 56M76 54Q116 30 150 50" fill="none" stroke="#8fdca9" stroke-width="2" opacity=".7"/><circle cx="66" cy="66" r="7" fill="#6b3f1d"/><circle cx="79" cy="68" r="7" fill="#85522a"/></svg>',
@@ -332,8 +333,8 @@ let st=fresh(),open=-1,dir=0,goal=null,face1=1,raf=0,last=0,leave=-1,busy=false,
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const has=q=>q.id in st.a,count=()=>Q.filter(has).length;
 const nx=i=>X0+i*GAP;
-const val=q=>{const v=st.a[q.id];return q.m?(v&&v.length?v.join(', '):'답 안 함'):q.o?(q.o[v]??'답 안 함'):(v||'').trim()||'없음'};
-const text=()=>'[여행 취향 답변] '+st.name+'\n타입: '+T[st.a.plan][0]+'\n'+Q.map((q,n)=>(n+1)+'. '+q.s+': '+val(q)).join('\n');
+const val=q=>{const v=st.a[q.id];return q.m?(v&&v.length?v.join(' / '):'답 안 함'):q.o?(q.o[v]??'답 안 함'):(v||'').trim()||'없음'};
+const text=()=>'[여행 취향 답변] '+st.name+'\n타입: '+T[ix(st.a,'plan')][0]+'\n'+Q.map((q,n)=>(n+1)+'. '+q.s+': '+val(q)).join('\n');
 const nextOpen=()=>{let b=-1;Q.forEach((q,i)=>{if(!has(q)&&(b<0||(nx(b)<st.x-60&&nx(i)>=st.x-60)))b=i});return b};
 
 /* ---------- 함께 보는 저장소: 초대 코드로만 읽고 씀 ---------- */
@@ -408,17 +409,17 @@ function controls(msg){open=-1;const n=nextOpen();
 function shut(){clearTimeout(auto);leave=open;open=-1;controls()}
 function ask(i){clearTimeout(auto);open=i;const q=Q[i],v=st.a[q.id];st.w=i;save();place();
  const on=k=>q.m?(v||[]).includes(q.o[k]):v===k;
- panel.innerHTML='<div><div class="who"><span>'+npc(q.n,1)+'</span><div><small>'+q.n[0]+'</small><h2 tabindex="-1">'+q.q+'</h2></div></div>'+(q.h?'<p style="margin:0 0 10px">'+q.h+'</p>':'')+(q.id==='dest'?TIP:q.id==='fly'?FTIP:'')+(q.o?'<div class="'+(q.m?'grid':'')+'">'+q.o.map((o,k)=>'<button class="opt" data-k="'+k+'" aria-pressed="'+on(k)+'">'+o+'</button>').join('')+'</div>':'<label for="tx">'+q.t+'</label><textarea id="tx" maxlength="300"></textarea>')+(q.o&&!q.m?'':'<button class="go" id="next">대답하기</button>')+'<button class="txt" id="skip">나중에 답하기</button></div>';
+ panel.innerHTML='<div><div class="who"><span>'+npc(q.n,1)+'</span><div><small>'+q.n[0]+'</small><h2 tabindex="-1">'+q.q+'</h2></div></div>'+(q.h||q.m?'<p style="margin:0 0 10px">'+(q.h?q.h+'<br>':'')+(q.m?'여러 개 골라도 돼요.':'')+'</p>':'')+(q.id==='dest'?TIP:q.id==='fly'?FTIP:'')+(q.o?'<div class="'+(q.m?(q.o.every(x=>x.length<9)?'grid':'many'):'')+'">'+q.o.map((o,k)=>'<button class="opt" data-k="'+k+'" aria-pressed="'+on(k)+'">'+o+'</button>').join('')+'</div>':'<label for="tx">'+q.t+'</label><textarea id="tx" maxlength="300"></textarea>')+(q.o&&!q.m?'':'<button class="go" id="next">대답하기</button>')+'<button class="txt" id="skip">나중에 답하기</button></div>';
  mode(false);focus();$('skip').onclick=shut;
  if(!q.o){const e=$('tx');e.value=v||'';$('next').onclick=()=>{st.a[q.id]=e.value;done(i)};return}
  const bs=[...panel.querySelectorAll('.opt')];
  if(q.m){let a=[...(v||[])];const c=()=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',a.includes(q.o[k])));$('next').disabled=!a.length};c();
-  bs.forEach((b,k)=>b.onclick=()=>{const o=q.o[k],any=q.o[q.o.length-1];a=a.includes(o)?a.filter(x=>x!==o):o===any?[o]:[...a.filter(x=>x!==any),o];c()});
+  bs.forEach((b,k)=>b.onclick=()=>{const o=q.o[k],any='상관없음';a=a.includes(o)?a.filter(x=>x!==o):o===any?[o]:[...a.filter(x=>x!==any),o];c()});
   $('next').onclick=()=>{st.a[q.id]=q.o.filter(x=>a.includes(x));done(i)};return}
  bs.forEach((b,k)=>b.onclick=()=>{if(busy)return;busy=true;st.a[q.id]=k;bs.forEach((x,j)=>x.setAttribute('aria-pressed',j===k));setTimeout(()=>{busy=false;if(open===i)done(i)},230)})}
 function done(i){leave=i;save();marks();push();const same=sameAs(Q[i]);const got=me()!==worn?gain(Q[i]):'';if(me()!==worn)dress(1);const f=count()===N,c=chOf(i),end=Q.slice(CH[c][1],CH[c][2]).every(has);controls(f?'질문을 모두 끝냈어요. 배를 타러 가요!':end?c+1+'장을 다 끝냈어요!':(got||YES[i%YES.length])+(same?'<br>'+same:' 다음 사람에게 걸어가요.'));cheer(i);if(end){boom(f?90:50);tune([523,659,784,1047])}else tune([659,880]);clearTimeout(auto);auto=setTimeout(()=>{if(st.p===1&&open<0&&!raf&&!dir)$('nx')?.click()},end||same?1900:1150)}
-function finish(){st.p=2;save();const t=T[st.a.plan];
- const d=st.a.dest,go=[['DAD','다낭'],['CXR','나트랑'],['PQC','푸꾸옥'],['VN','베트남 어디든']][d]||['VN','베트남'],D=DAY[st.a.plan];
+function finish(){st.p=2;save();const t=T[ix(st.a,'plan')];
+ const ds=st.a.dest||[],d=ds.length===1?ix(st.a,'dest'):3,go=[['DAD','다낭'],['CXR','나트랑'],['PQC','푸꾸옥'],['VN','베트남 어디든']][d]||['VN','베트남'];if(ds.length>1)go[1]=ds.join(', ');const D=DAY[ix(st.a,'plan')];
  panel.innerHTML='<div><div class="pass"><div class="seal">도착!</div><div>'+esc(st.name)+' 여행 타입</div><h2 class="type" tabindex="-1">'+t[0]+'</h2><p style="margin:0">'+t[1]+'</p><div class="route"><span>ICN<small>인천</small></span><i></i><span>'+go[0]+'<small>'+go[1]+'</small></span></div><p style="margin:14px 0 0;font-size:15px">어울리는 하루 예시</p><div class="day" style="margin-top:4px"><b>오전</b><span>'+D[0]+'</span><b>낮</b><span>'+D[1]+'</span><b>저녁</b><span>'+D[2]+'</span></div>'+(shells().length?'<div class="badge'+(shells().length===SHN?'':' part')+'">'+SHELL+(shells().length===SHN?'조개 수집왕 특별 도장':'조개 '+shells().length+'/'+SHN+'개 모음')+'</div>':'')+'</div><p id="hint" role="status"></p><div id="act"></div><button class="go" data-res hidden></button><div class="pass" style="margin-top:20px"><b>내가 고른 답</b><dl style="margin-top:6px">'+Q.map(q=>'<dt>'+q.s+'</dt><dd>'+esc(val(q))+'</dd>').join('')+'</dl></div><button class="txt" id="back">답 고치러 가기</button><button class="txt" id="copy">답변 복사하기</button><button class="txt" data-reset>답변 초기화</button><button class="txt" id="re">이 폰으로 다른 집이 하기</button><div id="msg" role="status"></div><textarea id="raw" readonly hidden aria-label="답변 내용"></textarea></div>';
  sync2();if(sync!=='ok'&&!sending)push();mode(true);focus();
  $('back').onclick=()=>{st.p=1;st.x=END-GAP/2-40;save();controls('고치고 싶은 사람을 눌러보세요.')};
@@ -459,25 +460,25 @@ const anyOf=q=>q.o.indexOf('상관없음'),okFor=(q,v)=>{const a=anyOf(q);return
 function fit(H){const r=Q.filter(q=>q.o).map(q=>{const s=H.map(h=>okFor(q,h.a[q.id]));const c=Math.max(...q.o.map((o,k)=>s.filter(x=>x.includes(q.m?o:k)).length));
   let all=s[0].filter(k=>s[1].includes(k)&&s[2].includes(k));const lab=k=>q.m?k:q.o[k];if(all.length>1)all=all.filter(k=>lab(k)!=='상관없음');if(all.length===q.o.length-1&&anyOf(q)>=0)all=[q.m?'상관없음':anyOf(q)];return {q,c,all:all.map(lab)}});
  return {r,score:Math.round(r.reduce((a,x)=>a+x.c,0)/r.length/3*100)}}
-const topDest=P=>{const q=Q.find(x=>x.id==='dest'),c=q.o.slice(0,3).map(v=>[v,P.filter(o=>o.dest===v||o.dest==='상관없음').length]),m=Math.max(...c.map(x=>x[1]));return c.filter(x=>x[1]===m).map(x=>x[0])};
+const topDest=P=>{const q=Q.find(x=>x.id==='dest'),c=q.o.slice(0,3).map(v=>[v,P.filter(o=>o.dest.split(';').some(x=>x===v||x==='상관없음')).length]),m=Math.max(...c.map(x=>x[1]));return c.filter(x=>x[1]===m).map(x=>x[0])};
 let partied=false;
 function together(){const H=homes(),B=$('body');
  if(!H){const d=AV.map((v,i)=>room.votes.some(o=>o.av===i&&total(o)===N)),n=d.filter(x=>!x).length;B.innerHTML='<div class="card mid"><p class="sum">'+(n===3?'세 집이 다 끝나면 열려요':n+'집만 더 하면 열려요')+'</p><div class="cp3">'+AV.map((v,i)=>'<span style="flex:1;opacity:'+(d[i]?1:.35)+'">'+avatar(i,{},'4 14 72 80').replace('<svg','<svg style="width:84px;overflow:hidden"')+'<br>'+esc(v[0])+'<br><small>'+(d[i]?'완료':'기다리는 중')+'</small></span>').join('')+'</div><p style="margin:12px 0 0">우리 세 집이 얼마나 잘 맞는지, 어디로 언제 가면 좋은지 한 번에 보여드려요.</p></div>';return}
  const F=fit(H),P=H.map(toP),same=F.r.filter(x=>x.all.length),diff=F.r.filter(x=>!x.all.length),T3=F.score>=80?['찰떡궁합 여행단','말 안 해도 통하는 사이예요. 바로 예약해도 되겠어요!']:F.score>=60?['쿵짝이 맞는 여행단','큰 그림은 비슷해요. 갈린 것만 조금 맞추면 돼요.']:['골고루 즐기는 여행단','취향이 달라서 여행이 더 풍성해질 거예요.'];
  B.innerHTML='<div class="card mid"><div class="cp3">'+H.map(h=>avatar(h.av,h.a)).join('')+'</div><p style="margin:8px 0 0">우리 세 집 궁합</p><div class="score" style="--p:'+F.score+'">'+F.score+'%</div><h3>'+T3[0]+'</h3><p style="margin:0">'+T3[1]+'</p></div><div class="card"><h3>이렇게 가면 어때요?</h3><dl class="facts">'+brief(P).join('')+'</dl>'+(P.some(o=>o.no)?'<p style="margin:10px 0 0"><b>안 되는 날</b><br>'+P.filter(o=>o.no).map(o=>esc(o.name)+': '+esc(o.no)).join('<br>')+'</p>':'')+'</div>'+topDest(P).map(n=>flt(n)).join('')
  +(same.length?'<div class="card"><h3>통했어요 '+same.length+'개</h3>'+same.map(x=>'<div class="row"><small>'+x.q.s+'</small><br>'+x.all.join(', ')+'</div>').join('')+'</div>':'')
- +(diff.length?'<div class="card"><h3>맞춰 봐요 '+diff.length+'개</h3>'+diff.map(x=>'<h4>'+x.q.s+'</h4><div class="duo">'+P.map(o=>'<b>'+esc(o.name)+'</b><span>'+esc(o[x.q.id].replace(/;/g,', '))+'</span>').join('')+'</div>').join('')+'</div>':'')
+ +(diff.length?'<div class="card"><h3>맞춰 봐요 '+diff.length+'개</h3>'+diff.map(x=>'<h4>'+x.q.s+'</h4><div class="duo">'+P.map(o=>'<b>'+esc(o.name)+'</b><span>'+esc(o[x.q.id].replace(/;/g,' / '))+'</span>').join('')+'</div>').join('')+'</div>':'')
  +'<small>궁합은 보기에서 고르는 질문 '+F.r.length+'개에서 같은 답에 모인 집이 많을수록 올라가요. 상관없음은 맞는 걸로 세요.</small>';
  if(!partied){partied=true;setTimeout(()=>{boom(80);tune([523,659,784,1047,1319])},250)}}
 
 /* ---------- 다른 집 답 맞히기 ---------- */
 const GQ=['type','dest','plan'];let G=null;
 const gkey=o=>o.name+'|'+o.at,gdone=o=>(st.gs||{})[gkey(o)];
-function guess(o){const k=gkey(o);if(!G||G.k!==k)G={k,i:0,s:0,p:null};const q=Q.find(x=>x.id===GQ[G.i]),ans=o.a[q.id],B=$('body');
- B.innerHTML='<div class="card"><div class="fam" style="padding-top:0">'+avatar(o.av,{},'4 14 72 80')+'<div><b>'+esc(o.name)+'는 뭘 골랐을까요?</b><small>'+(G.i+1)+'/'+GQ.length+' '+q.s+'</small></div></div></div>'+q.o.map((v,j)=>'<button class="opt'+(G.p===null?'':j===ans?' right':j===G.p?' wrong':'')+'" data-g="'+j+'"'+(G.p===null?'':' disabled')+'>'+v+'</button>').join('')
- +(G.p===null?'<button class="txt" id="gs">그냥 답 보기</button>':'<p role="status" style="margin:10px 0">'+(G.p===ans?'맞혔어요!':'아쉬워요. 초록색이 정답이에요.')+'</p><button class="go" id="gn" style="margin-bottom:12px">'+(G.i+1<GQ.length?'다음 문제':'결과 보기')+'</button>');
+function guess(o){const k=gkey(o);if(!G||G.k!==k)G={k,i:0,s:0,p:null};const q=Q.find(x=>x.id===GQ[G.i]),ans=[].concat(o.a[q.id]).map(x=>typeof x==='number'?x:q.o.indexOf(x)),B=$('body');
+ B.innerHTML='<div class="card"><div class="fam" style="padding-top:0">'+avatar(o.av,{},'4 14 72 80')+'<div><b>'+esc(o.name)+'는 뭘 골랐을까요?</b><small>'+(G.i+1)+'/'+GQ.length+' '+q.s+'</small></div></div></div>'+q.o.map((v,j)=>'<button class="opt'+(G.p===null?'':ans.includes(j)?' right':j===G.p?' wrong':'')+'" data-g="'+j+'"'+(G.p===null?'':' disabled')+'>'+v+'</button>').join('')
+ +(G.p===null?'<button class="txt" id="gs">그냥 답 보기</button>':'<p role="status" style="margin:10px 0">'+(ans.includes(G.p)?'맞혔어요!':'아쉬워요. 초록색이 정답이에요.')+'</p><button class="go" id="gn" style="margin-bottom:12px">'+(G.i+1<GQ.length?'다음 문제':'결과 보기')+'</button>');
  const end=()=>{(st.gs||(st.gs={}))[k]=G.s+1;save();if(G.s===GQ.length){boom(60);tune([523,659,784,1047])}G=null;sig='';paint();panel.scrollTop=0};
- B.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{G.p=+b.dataset.g;if(G.p===ans){G.s++;const r=b.getBoundingClientRect();boom(12,r.left+r.width/2,r.top+20);tune([784,1175])}else tune([330,262]);guess(o)});
+ B.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{G.p=+b.dataset.g;if(ans.includes(G.p)){G.s++;const r=b.getBoundingClientRect();boom(12,r.left+r.width/2,r.top+20);tune([784,1175])}else tune([330,262]);guess(o)});
  if(G.p===null)$('gs').onclick=()=>{(st.gs||(st.gs={}))[k]=-1;save();G=null;sig='';paint()};else $('gn').onclick=()=>{if(G.i+1<GQ.length){G.i++;G.p=null;guess(o)}else end()}}
 
 /* ---------- 비행기 시간표: 2026-27 겨울 시간표에서 직항만 옮김 ---------- */
@@ -521,15 +522,15 @@ function list(P){const f=P.filter(o=>o.n===N).length;
  $('body').innerHTML='<div class="card"><p class="sum">'+room.fams.length+'집 중 '+f+'집이 끝냈어요</p><small>누르면 그 집이 고른 답이 나와요.</small>'+AV.map((v,i)=>{const m=P.filter(o=>o.av===i);return '<div class="fam">'+avatar(i,{},'4 14 72 80')+'<div><b>'+esc(v[0])+'</b>'+(m.length?m.map(o=>'<button class="who2'+(o.n===N?' ok':'')+'" data-w="'+esc(o.name)+'">'+(o.name===v[0]?(o.n===N&&!o.me&&!gdone(o)?'답 맞히고 보기':'답 보기'):esc(o.name))+'<small>'+(o.n===N?'완료':o.n+'/'+N)+'</small></button>').join(''):'<small>아직 안 했어요</small>')+'</div></div>'}).join('')+'</div>';
  $('body').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{who=b.dataset.w;paint();panel.scrollTop=0})}
 function person2(o){const at=room.votes.find(v=>v.name===o.name).at;
- const gs=gdone(o);$('body').innerHTML=(gs>0?'<div class="card mid"><p class="sum" style="margin:0">'+GQ.length+'문제 중 '+(gs-1)+'개 맞혔어요!</p></div>':'')+'<div class="card"><h3>'+esc(o.name)+'</h3><small>'+(o.n===N?'완료':o.n+'/'+N+' 답하는 중')+', '+ago(at)+'</small><dl style="margin-top:10px">'+Q.map(q=>'<dt>'+q.s+'</dt><dd>'+(q.id in o.a?esc(o[q.id].replace(/;/g,q.m?', ':';'))||'없음':'아직 답 안 함')+'</dd>').join('')+'</dl></div>'+(o.me?'<button class="txt" data-reset>답변 초기화</button>':'');
+ const gs=gdone(o);$('body').innerHTML=(gs>0?'<div class="card mid"><p class="sum" style="margin:0">'+GQ.length+'문제 중 '+(gs-1)+'개 맞혔어요!</p></div>':'')+'<div class="card"><h3>'+esc(o.name)+'</h3><small>'+(o.n===N?'완료':o.n+'/'+N+' 답하는 중')+', '+ago(at)+'</small><dl style="margin-top:10px">'+Q.map(q=>'<dt>'+q.s+'</dt><dd>'+(q.id in o.a?esc(o[q.id].replace(/;/g,q.m?' / ':';'))||'없음':'아직 답 안 함')+'</dd>').join('')+'</dl></div>'+(o.me?'<button class="txt" data-reset>답변 초기화</button>':'');
  bindReset()}
 function show(P){if(!P.length){$('body').innerHTML='<p>아직 답한 사람이 없어요. 답이 들어오면 여기에 이름과 함께 모여요.</p>';return}
- const names=a=>a.map(o=>esc(o.name)).join(', '),is=(o,q,v)=>q.m?o[q.id].split(/\s*[;,]\s*/).includes(v):o[q.id]===v;
+ const names=a=>a.map(o=>esc(o.name)).join(', '),is=(o,q,v)=>q.m?o[q.id].split(';').includes(v):o[q.id]===v;
  $('body').innerHTML='<div class="card"><p class="sum">'+P.length+'집이 답했어요</p><dl class="facts" style="margin-bottom:12px">'+brief(P).join('')+'</dl><small>아직 다 못 한 집의 답도 함께 세요.</small></div><button class="go" id="cp" style="margin-bottom:14px">결과 전체 복사하기</button><p id="cm" role="status" hidden></p>'+['dest','week',...Q.map(q=>q.id).filter(i=>i!=='dest'&&i!=='week')].map(id=>{const q=Q.find(x=>x.id===id);
   if(!q.o){const a=P.filter(o=>o[id]);return '<div class="card"><h3>'+q.s+'</h3>'+(a.length?a.map(o=>'<div class="row"><b>'+esc(o.name)+'</b> '+esc(o[id])+'</div>').join(''):'<small>적은 사람이 없어요.</small>')+'</div>'}
   return '<div class="card"><h3>'+q.s+'</h3>'+q.o.map(v=>[v,P.filter(o=>is(o,q,v))]).sort((a,b)=>b[1].length-a[1].length).map(([v,a])=>'<div class="row'+(a.length?'':' no')+'"><div><span>'+v+'</span><b>'+a.length+'집</b></div>'+(a.length?'<i><u style="width:'+a.length/P.length*100+'%"></u></i><small>'+names(a)+'</small>':'')+'</div>').join('')+'</div>'}).join('');
  $('cp').onclick=async()=>{const t='[베트남 여행 설문 결과] '+P.length+'집\n'+brief(P,1).join('\n')+'\n\n'+P.map(o=>'■ '+o.name+'\n'+Q.map(q=>'- '+q.s+': '+(o[q.id]||(q.id in o.a?'없음':'답 안 함'))).join('\n')).join('\n\n');const c=$('cm');c.hidden=false;try{await navigator.clipboard.writeText(t);c.textContent='복사했어요. Claude 대화창에 붙여넣으면 여행 코스를 짤 수 있어요.'}catch(e){c.innerHTML='<textarea readonly aria-label="결과"></textarea>';c.firstChild.value=t;c.firstChild.select()}}}
-function brief(P,raw){const top=(id,skip)=>{const q=Q.find(x=>x.id===id),c=q.o.filter(v=>v!==skip).map(v=>[v,P.filter(o=>q.m?(l=>l.includes(v)||l.includes(skip))(o[id].split(/\s*[;,]\s*/)):o[id]===v).length]),m=Math.max(...c.map(x=>x[1]));return m?c.filter(x=>x[1]===m).map(x=>x[0]).join(', ')+' ('+m+'집)':'아직 없음'};
+function brief(P,raw){const top=(id,skip)=>{const q=Q.find(x=>x.id===id),c=q.o.filter(v=>v!==skip).map(v=>[v,P.filter(o=>q.m?(l=>l.includes(v)||l.includes(skip))(o[id].split(';')):o[id]===v).length]),m=Math.max(...c.map(x=>x[1]));return m?c.filter(x=>x[1]===m).map(x=>x[0]).join(', ')+' ('+m+'집)':'아직 없음'};
  return [['가고 싶은 곳',top('dest','상관없음')],['가장 많이 되는 때',top('week','상관없음')],['적당한 경비',top('cost')],['여행 일수',top('nights')]].map(([a,b])=>raw?a+': '+b:'<dt>'+a+'</dt><dd>'+b.replace(/ \((\d집)\)$/,' <small>$1</small>')+'</dd>')}
 
 /* ---------- 입력 ---------- */
@@ -541,11 +542,11 @@ addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))dir=0});
 new ResizeObserver(()=>{if($('me'))place()}).observe(scene);
 const ok=s=>s&&s.v===2&&s.a&&typeof s.x==='number'&&s.av in AV;
 /* 주소 뒤 #r=코드 로 들어옴. 코드는 폰에 저장돼 다음엔 없어도 됨 */
-const VER='0101161227';
+const VER='0101162005';
 async function newer(){try{const v=(await(await fetch('v.json?'+Date.now(),{cache:'no-store'})).json()).v;if(v&&v!==VER&&sessionStorage.getItem('trip-v')!==v){sessionStorage.setItem('trip-v',v);location.replace(location.pathname+'?p='+v+'#r='+code)}}catch(e){}}
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.p!==1)newer()});
-function boot(){let h=(location.hash.match(/r=([\w-]+)/)||[])[1]||'';try{h=h||localStorage.getItem(K+'-r')||'';if(h)localStorage.setItem(K+'-r',h);const d=JSON.parse(localStorage.getItem(K));if(ok(d)&&d.key)st=d}catch(e){}
+function boot(){let h=(location.hash.match(/r=([\w-]+)/)||[])[1]||'';try{h=h||localStorage.getItem(K+'-r')||localStorage.getItem('trip-live-1-r')||'';if(h)localStorage.setItem(K+'-r',h);localStorage.removeItem('trip-live-1');const d=JSON.parse(localStorage.getItem(K));if(ok(d)&&d.key)st=d}catch(e){}
  code=h;build();dress();if(!h)return gate('초대 링크로 들어와 주세요','가족 단톡방에 있는 링크를 눌러야 시작할 수 있어요.');
  $('hud').hidden=true;gate('베트남 여행 취향 게임','불러오고 있어요.');newer();enter()}
 function gate(t,m,b){panel.innerHTML='<div><h1 tabindex="-1">'+t+'</h1><p>'+m+'</p>'+(b?'<button class="go" id="rt">다시 해보기</button>':'')+'</div>';if(b)$('rt').onclick=enter}
