@@ -246,7 +246,7 @@ canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index
 </div>
 <div class="panel" id="panel" aria-live="polite"><h1>베트남 여행 취향 게임</h1><p>해변을 준비하고 있어요.</p></div>
 </div>
-<script src="g3.js?v=0102000229"></script>
+<script src="g3.js?v=0102000614"></script>
 <script>
 {
 /* n: 묻는 사람. 아바타 소품은 LOOK에서 고른 답으로 정함 */
@@ -507,8 +507,8 @@ function rec(next){if(next!==undefined)recNext=next;const H=homes();if(!H)return
  +(one?'<section class="card place"><div class="ph">'+pl.f.map(f=>'<figure><img src="'+f.u+'" alt="'+d+' '+f.c+'" referrerpolicy="no-referrer"><figcaption>'+f.c+'</figcaption></figure>').join('')+'</div></section><p class="cr" style="margin:-6px 2px 14px">사진: '+pl.f.map(f=>'<a href="'+f.p+'" target="_blank" rel="noopener">'+f.w+'</a>').join(', ')+'</p>':'')
  +'<div class="card"><h3>왜 '+(one?d+'이에요?':'이렇게 나왔나요?')+'</h3><table class="vt"><tr><th></th>'+P.map(o=>'<th>'+T(o.name)+'</th>').join('')+'</tr>'+q.o.slice(0,3).sort((a,b)=>yes(b)-yes(a)).map(v=>'<tr'+(top.includes(v)?' class="win"':'')+'><th>'+v+'</th>'+P.map(o=>'<td>'+mark(o,v)+'</td>').join('')+'</tr>').join('')+'</table>'
  +(hit.length?'<h4 class="same">세 집이 통한 답</h4>'+hit.map(x=>'<div class="row"><small>'+x.q.s+'</small>'+labs(x.all)+'</div>').join(''):'')+'</div>'
- +(R?'<div class="card"><h3>언제 갈까요?</h3>'+R.when.map(w=>'<div class="pick1"><b>'+T(w[0])+'</b><span>'+T(w[1])+'</span></div>').join('')+'<small>'+T(R.whenWhy)+'</small></div>'
- +'<div class="card"><h3>비행기</h3><div class="air"><span>가는 편<b>'+T(R.fly.go[0])+'</b>'+T(R.fly.go[1])+'</span><span>오는 편<b>'+T(R.fly.back[0])+'</b>'+T(R.fly.back[1])+'</span></div><small>'+T(R.fly.why)+'</small></div>'+flt(d)
+ +(R?'<div class="card"><h3>'+(R.when.length>1?'언제 갈까요?':'여행 날짜')+'</h3>'+R.when.map(w=>'<div class="pick1"><b>'+T(w[0])+'</b><span>'+T(w[1])+'</span></div>').join('')+'<small>'+T(R.whenWhy)+'</small></div>'
+ +'<div class="card"><h3>비행기</h3><div class="air"><span>가는 편<b>'+T(R.fly.go[0])+'</b>'+T(R.fly.go[1])+'</span><span>오는 편<b>'+T(R.fly.back[0])+'</b>'+T(R.fly.back[1])+'</span></div><small>'+T(R.fly.why)+'</small></div>'+(R.fly.tbl?'<details class="flt"><summary>'+T(R.fly.tbl.t)+'</summary>'+[['가는 편',R.fly.tbl.go],['오는 편',R.fly.tbl.back]].map(x=>'<p><b>'+x[0]+'</b></p><table>'+x[1].map(r=>'<tr><td>'+T(r[0])+'</td><td>'+T(r[1])+'</td></tr>').join('')+'</table>').join('')+'<p>'+T(R.fly.tbl.n)+'</p></details>':flt(d))
  +'<div class="card"><h3>숙소</h3><p class="stay">'+T(R.stay.n)+'</p><ul class="dots">'+R.stay.p.map(x=>'<li>'+T(x)+'</li>').join('')+'</ul><small>'+T(R.stay.w)+'</small></div>'
  +'<div class="card"><h3>'+T(R.len)+' 코스</h3><ol class="line">'+R.days.map(x=>'<li><b>'+T(x[0])+'</b><span><strong>'+T(x[1])+'</strong>'+T(x[2])+'</span></li>').join('')+'</ol></div>'
  +'<div class="card"><h3>예상 경비</h3><p class="sum" style="margin:0 0 4px">어른 1인당 '+T(R.cost.sum)+'</p><dl class="money">'+R.cost.r.map(x=>'<dt>'+T(x[0])+'</dt><dd>'+T(x[1])+'</dd>').join('')+'</dl><small>'+T(R.cost.n)+'</small></div><p class="cr">'+T(R.note)+'</p>'
@@ -588,7 +588,7 @@ addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))dir=0});
 new ResizeObserver(()=>{if($('me'))place()}).observe(scene);
 const ok=s=>s&&s.v===2&&s.a&&typeof s.x==='number'&&s.av in AV;
 /* 주소 뒤 #r=코드 로 들어옴. 코드는 폰에 저장돼 다음엔 없어도 됨 */
-const VER='0102000229';
+const VER='0102000614';
 async function newer(){try{const v=(await(await fetch('v.json?'+Date.now(),{cache:'no-store'})).json()).v;if(v&&v!==VER&&sessionStorage.getItem('trip-v')!==v){sessionStorage.setItem('trip-v',v);location.replace(location.pathname+'?p='+v+'#r='+code)}}catch(e){}}
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.p!==1)newer()});
